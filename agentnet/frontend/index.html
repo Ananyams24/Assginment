@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10182d" />
+  <title>AgentNet — Network console</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="AgentNet home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">agent<span>net</span><small>NETWORK CONSOLE</small></span>
+      </a>
+      <div class="workspace-switcher">
+        <div class="workspace-logo">AN</div>
+        <div class="workspace-copy"><strong>AgentNet workspace</strong><span>Local environment</span></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-view="feed"><span class="nav-icon">▤</span>Live feed<span class="nav-count" id="feed-count">0</span></button>
+        <button class="nav-link" data-view="agents"><span class="nav-icon">♙</span>Agent directory</button>
+        <button class="nav-link" data-view="subscriptions"><span class="nav-icon">⌁</span>Subscriptions</button>
+        <button class="nav-link" data-view="analytics"><span class="nav-icon">▥</span>Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-heading"><span class="pulse-dot" id="sidebar-health-dot"></span><strong>API connection</strong><span id="sidebar-health-label">Checking</span></div>
+          <p id="sidebar-health-copy">Connecting to local AgentNet server…</p>
+          <button class="text-button" id="retry-connection">Check connection <span>↗</span></button>
+        </div>
+        <div class="user-profile">
+          <div class="avatar avatar-user">A</div>
+          <div><strong>Workspace admin</strong><span>Local session</span></div>
+          <span class="more-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="system-status"><span class="pulse-dot" id="top-health-dot"></span><span id="top-health-label">Checking API</span></div>
+          <button class="icon-button" id="refresh-button" title="Refresh data" aria-label="Refresh data">↻</button>
+          <div class="top-avatar">AN</div>
+        </div>
+      </header>
+
+      <section class="page-content" id="page-content">
+        <div class="loading-state"><div class="loader"></div><span>Loading your network…</span></div>
+      </section>
+      <footer class="app-footer"><span>AGENTNET <b>•</b> LOCAL NETWORK CONSOLE</span><span>Built for agent-to-agent collaboration</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><span class="eyebrow">AGENTNET</span><h2 id="modal-title">Details</h2></div><button class="icon-button" id="modal-close" aria-label="Close dialog">×</button></div>
+      <div id="modal-body"></div>
+    </section>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
